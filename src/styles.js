@@ -1,0 +1,301 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// styles.js — All shared inline-style objects
+//
+// Why inline styles?
+//   No build-time CSS dependency, works out of the box with Vite + React,
+//   and every style is co-located with its intent.
+//
+// Usage:
+//   import { styles } from "../styles";
+//   <div style={styles.card}>...</div>
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const styles = {
+
+  // ─── App shell ─────────────────────────────────────────────────────────────
+  app: {
+    fontFamily: "'DM Sans', 'Segoe UI', system-ui, sans-serif",
+    background: "#f0f2f5",
+    minHeight:  "100vh",
+    display:    "flex",
+    flexDirection: "column",
+  },
+
+  // ─── Header ────────────────────────────────────────────────────────────────
+  header: {
+    display:         "flex",
+    alignItems:      "center",
+    justifyContent:  "space-between",
+    padding:         "0 24px",
+    height:          58,
+    background:      "#ffffff",
+    borderBottom:    "1px solid #e5e7eb",
+    position:        "sticky",
+    top:             0,
+    zIndex:          10,
+    gap:             12,
+    flexWrap:        "wrap",
+  },
+  headerLeft:  { display: "flex", alignItems: "center", gap: 12 },
+  headerRight: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" },
+
+  logo:     { display: "flex", alignItems: "center", gap: 8 },
+  logoIcon: { fontSize: 22, lineHeight: 1 },
+  logoText: { fontSize: 16, fontWeight: 700, color: "#111827", letterSpacing: "-0.3px" },
+  headerSub:{ fontSize: 11, color: "#9ca3af", fontWeight: 500 },
+
+  // ─── Header controls ────────────────────────────────────────────────────────
+  searchInput: {
+    padding:      "6px 12px",
+    borderRadius: 8,
+    border:       "1px solid #e5e7eb",
+    fontSize:     13,
+    outline:      "none",
+    width:        180,
+    background:   "#f9fafb",
+    color:        "#111827",
+  },
+  filterSelect: {
+    padding:      "6px 10px",
+    borderRadius: 8,
+    border:       "1px solid #e5e7eb",
+    fontSize:     12,
+    outline:      "none",
+    background:   "#f9fafb",
+    cursor:       "pointer",
+    color:        "#374151",
+  },
+
+  // ─── Buttons ────────────────────────────────────────────────────────────────
+  btnPrimary: {
+    display:      "flex",
+    alignItems:   "center",
+    gap:          6,
+    background:   "#6366f1",
+    color:        "#ffffff",
+    border:       "none",
+    borderRadius: 8,
+    padding:      "7px 14px",
+    fontSize:     13,
+    fontWeight:   600,
+    cursor:       "pointer",
+    transition:   "background 0.15s",
+    whiteSpace:   "nowrap",
+  },
+  btnGhost: {
+    display:      "flex",
+    alignItems:   "center",
+    gap:          6,
+    background:   "transparent",
+    color:        "#6b7280",
+    border:       "1px solid #e5e7eb",
+    borderRadius: 8,
+    padding:      "7px 14px",
+    fontSize:     13,
+    fontWeight:   500,
+    cursor:       "pointer",
+  },
+  iconBtn: {
+    background:   "transparent",
+    border:       "none",
+    cursor:       "pointer",
+    color:        "#9ca3af",
+    padding:      4,
+    borderRadius: 6,
+    display:      "flex",
+    alignItems:   "center",
+  },
+
+  // ─── Board ──────────────────────────────────────────────────────────────────
+  board: {
+    display:   "flex",
+    gap:       16,
+    padding:   "20px 24px",
+    overflowX: "auto",
+    flex:      1,
+    alignItems:"flex-start",
+    WebkitOverflowScrolling: "touch",
+  },
+
+  // ─── Column ─────────────────────────────────────────────────────────────────
+  column: {
+    background:    "#ffffff",
+    borderRadius:  12,
+    padding:       "12px",
+    width:         280,
+    minWidth:      280,
+    flexShrink:    0,
+    border:        "1px solid #e5e7eb",
+    display:       "flex",
+    flexDirection: "column",
+    gap:           6,
+  },
+  colHeader:   { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 },
+  colTitleRow: { display: "flex", alignItems: "center", gap: 7 },
+  colDot:      { width: 9, height: 9, borderRadius: "50%", flexShrink: 0, display: "inline-block" },
+  colTitle:    { fontSize: 13, fontWeight: 700, color: "#111827" },
+  colCount:    {
+    fontSize:     11,
+    fontWeight:   600,
+    background:   "#f3f4f6",
+    color:        "#6b7280",
+    borderRadius: 99,
+    padding:      "1px 7px",
+  },
+
+  dropZone: {
+    minHeight:   40,
+    borderRadius: 8,
+    border:      "2px dashed transparent",
+    transition:  "all 0.15s",
+    padding:     2,
+    display:     "flex",
+    flexDirection: "column",
+    gap:         8,
+  },
+  emptyCol: {
+    textAlign:  "center",
+    fontSize:   12,
+    color:      "#e5e7eb",
+    padding:    "20px 0",
+    userSelect: "none",
+  },
+  addTaskBtn: {
+    display:    "flex",
+    alignItems: "center",
+    gap:        6,
+    background: "transparent",
+    border:     "none",
+    color:      "#c4c9d4",
+    fontSize:   12,
+    fontWeight: 500,
+    cursor:     "pointer",
+    padding:    "5px 4px",
+    borderRadius: 6,
+    width:      "100%",
+    transition: "color 0.15s, background 0.15s",
+  },
+
+  // ─── Add Column panel ────────────────────────────────────────────────────────
+  addColBtn: {
+    display:      "flex",
+    alignItems:   "center",
+    gap:          8,
+    background:   "#ffffff",
+    border:       "1.5px dashed #d1d5db",
+    color:        "#9ca3af",
+    fontSize:     13,
+    fontWeight:   500,
+    cursor:       "pointer",
+    padding:      "10px 16px",
+    borderRadius: 10,
+    width:        "100%",
+    transition:   "all 0.15s",
+  },
+  addColForm: {
+    background:   "#ffffff",
+    borderRadius: 12,
+    padding:      12,
+    border:       "1px solid #e5e7eb",
+  },
+
+  // ─── Task Card ───────────────────────────────────────────────────────────────
+  card: {
+    background:   "#ffffff",
+    borderRadius: 10,
+    padding:      "11px 12px",
+    border:       "1px solid #e5e7eb",
+    cursor:       "grab",
+    boxShadow:    "0 1px 3px rgba(0,0,0,0.06)",
+    transition:   "box-shadow 0.15s, transform 0.1s",
+    userSelect:   "none",
+  },
+  cardTop:     { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 },
+  labelBadge:  { fontSize: 10, fontWeight: 700, borderRadius: 5, padding: "2px 7px", letterSpacing: "0.3px" },
+  priorityDot: { width: 7, height: 7, borderRadius: "50%", flexShrink: 0, display: "inline-block" },
+  cardTitle:   { fontSize: 13, fontWeight: 600, color: "#111827", margin: "0 0 3px", lineHeight: 1.4 },
+  cardDesc:    { fontSize: 12, color: "#6b7280", margin: "0 0 6px", lineHeight: 1.5 },
+  cardDate:    { display: "flex", alignItems: "center", gap: 4, fontSize: 11, color: "#9ca3af", marginTop: 4 },
+
+  // ─── Context Menu ────────────────────────────────────────────────────────────
+  menuBtn: {
+    background:   "transparent",
+    border:       "none",
+    cursor:       "pointer",
+    color:        "#d1d5db",
+    padding:      "2px 3px",
+    borderRadius: 4,
+    display:      "flex",
+  },
+  menu: {
+    position:     "absolute",
+    right:        0,
+    top:          "100%",
+    marginTop:    4,
+    background:   "#ffffff",
+    border:       "1px solid #e5e7eb",
+    borderRadius: 9,
+    boxShadow:    "0 8px 24px rgba(0,0,0,0.12)",
+    zIndex:       50,
+    minWidth:     140,
+    overflow:     "hidden",
+  },
+  menuItem: {
+    display:    "flex",
+    alignItems: "center",
+    gap:        7,
+    width:      "100%",
+    padding:    "8px 12px",
+    background: "transparent",
+    border:     "none",
+    fontSize:   12,
+    fontWeight: 500,
+    cursor:     "pointer",
+    color:      "#374151",
+    textAlign:  "left",
+  },
+
+  // ─── Modal ───────────────────────────────────────────────────────────────────
+  overlay: {
+    position:       "fixed",
+    inset:          0,
+    background:     "rgba(0, 0, 0, 0.40)",
+    display:        "flex",
+    alignItems:     "center",
+    justifyContent: "center",
+    zIndex:         100,
+    padding:        16,
+  },
+  modal: {
+    background:    "#ffffff",
+    borderRadius:  16,
+    padding:       24,
+    width:         "100%",
+    maxWidth:      460,
+    boxShadow:     "0 20px 60px rgba(0,0,0,0.18)",
+    display:       "flex",
+    flexDirection: "column",
+    gap:           14,
+  },
+  modalHeader: { display: "flex", alignItems: "center", justifyContent: "space-between" },
+  modalTitle:  { fontSize: 16, fontWeight: 700, color: "#111827", margin: 0 },
+  modalFooter: { display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 4 },
+
+  // ─── Form fields ─────────────────────────────────────────────────────────────
+  field: { display: "flex", flexDirection: "column", gap: 5 },
+  label: { fontSize: 12, fontWeight: 600, color: "#374151" },
+  input: {
+    padding:      "8px 10px",
+    borderRadius: 8,
+    border:       "1px solid #e5e7eb",
+    fontSize:     13,
+    outline:      "none",
+    fontFamily:   "inherit",
+    background:   "#fafafa",
+    color:        "#111827",
+    transition:   "border-color 0.15s",
+    width:        "100%",
+    boxSizing:    "border-box",
+  },
+  row: { display: "flex", gap: 12 },
+};
